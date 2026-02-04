@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动画演示页面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+        .section:nth-child(5) { animation-delay: 0.8s; }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        .animation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .animation-card {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        
+        .animation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .animation-element {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            margin: 1rem auto;
+            position: relative;
+        }
+        
+        /* 动画定义 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes zoomIn {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        @keyframes flip {
+            0% {
+                transform: perspective(400px) rotateY(0);
+                animation-timing-function: ease-out;
+            }
+            40% {
+                transform: perspective(400px) translateZ(150px) rotateY(170deg);
+                animation-timing-function: ease-out;
+            }
+            50% {
+                transform: perspective(400px) translateZ(150px) rotateY(190deg) scale(1);
+                animation-timing-function: ease-in;
+            }
+            80% {
+                transform: perspective(400px) rotateY(360deg) scale(0.95);
+                animation-timing-function: ease-in;
+            }
+            100% {
+                transform: perspective(400px) rotateY(360deg) scale(1);
+                animation-timing-function: ease-in;
+            }
+        }
+        
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+            14% {
+                transform: scale(1.3);
+            }
+            28% {
+                transform: scale(1);
+            }
+            42% {
+                transform: scale(1.3);
+            }
+            70% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes pulse-border {
+            0% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7), 0 0 0 10px rgba(102, 126, 234, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 0 10px rgba(102, 126, 234, 0.5), 0 0 0 20px rgba(102, 126, 234, 0);
+            }
+        }
+        
+        /* 动画应用 */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        .rotate {
+            animation: rotate 3s linear infinite;
+        }
+        
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        .zoom-in {
+            animation: zoomIn 1s ease-out;
+        }
+        
+        .shake {
+            animation: shake 1s ease-in-out;
+        }
+        
+        .flip {
+            animation: flip 2s ease-in-out;
+        }
+        
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        
+        .pulse-border {
+            animation: pulse-border 2s infinite;
+        }
+        
+        /* 交互按钮 */
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .animation-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>动画效果演示</h1>
+        <p>各种CSS动画效果的展示与交互</p>
+    </header>
+    
+    <div class="container">
+        <!-- 基础动画 -->
+        <section class="section">
+            <h2>基础动画效果</h2>
+            <div class="animation-grid">
+                <div class="animation-card">
+                    <h3>脉冲效果</h3>
+                    <div class="animation-element pulse"></div>
+                    <p>使用关键帧动画创建呼吸效果</p>
+                </div>
+                
+                <div class="animation-card">
+                    <h3>旋转效果</h3>
+                    <div class="animation-element rotate"></div>
+                    <p>持续旋转的动画效果</p>
+                </div>
+                
+                <div class="animation-card">
+                    <h3>弹跳效果</h3>
+                    <div class="animation-element bounce"></div>
+                    <p>模拟弹跳的物理效果</p>
+                </div>
+                
+                <div class="animation-card">
+                    <h3>心跳效果</h3>
+                    <div class="animation-element heartbeat"></div>
+                    <p>模拟心脏跳动的效果</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 过渡动画 -->
+        <section class="section">
+            <h2>过渡动画效果</h2>
+            <div class="animation-grid">
+                <div class="animation-card">
+                    <h3>悬停效果</h3>
+                    <div class="animation-element"></div>
+                    <p>鼠标悬停时的平滑过渡</p>
+                </div>
+                
+                <div class="animation-card">
+                    <h3>边框脉冲</h3>
+                    <div class="animation-element pulse-border"></div>
+                    <p>边框的脉冲动画效果</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 交互动画 -->
+        <section class="section">
+            <h2>交互动画效果</h2>
+            <p>点击按钮触发不同的动画效果：</p>
+            <div style="text-align: center; margin: 2rem 0;">
+                <button class="btn" onclick="triggerAnimation('shake')">摇晃效果</button>
+                <button class="btn" onclick="triggerAnimation('flip')">翻转效果</button>
+                <button class="btn" onclick="triggerAnimation('zoom-in')">缩放效果</button>
+                <button class="btn" onclick="triggerAnimation('slide-in-left')">滑入左侧</button>
+                <button class="btn" onclick="triggerAnimation('slide-in-right')">滑入右侧</button>
+            </div>
+            <div id="interactive-element" class="animation-element" style="margin: 2rem auto;"></div>
+        </section>
+        
+        <!-- 动画属性说明 -->
+        <section class="section">
+            <h2>动画属性说明</h2>
+            <ul style="list-style-type: disc; padding-left: 2rem; line-height: 1.8;">
+                <li><strong>animation-name:</strong> 指定要使用的动画名称</li>
+                <li><strong>animation-duration:</strong> 动画完成一个周期所需的时间</li>
+                <li><strong>animation-timing-function:</strong> 动画的速度曲线</li>
+                <li><strong>animation-delay:</strong> 动画开始前的延迟时间</li>
+                <li><strong>animation-iteration-count:</strong> 动画的重复次数</li>
+                <li><strong>animation-direction:</strong> 动画的播放方向</li>
+                <li><strong>animation-fill-mode:</strong> 动画结束后元素的状态</li>
+                <li><strong>animation-play-state:</strong> 动画的播放状态</li>
+            </ul>
+        </section>
+    </div>
+    
+    <script>
+        function triggerAnimation(animationClass) {
+            const element = document.getElementById('interactive-element');
+            
+            // 移除所有动画类
+            element.className = 'animation-element';
+            
+            // 强制重排
+            void element.offsetWidth;
+            
+            // 添加新动画类
+            element.classList.add(animationClass);
+            
+            // 动画结束后移除类
+            setTimeout(() => {
+                element.classList.remove(animationClass);
+            }, 2000);
+        }
+        
+        // 页面加载完成后的动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.animation-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+</html>
